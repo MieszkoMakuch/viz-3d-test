@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wizualizacja 3D — f(x, y) = sin(x)·cos(y)·e^(−(x²+y²)/10)</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #ffffff; }
+  #chart { width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+// Siatka punktów: x, y od -5 do 5
+const N = 140;
+const xs = [], ys = [];
+for (let i = 0; i < N; i++) {
+  const v = -5 + 10 * i / (N - 1);
+  xs.push(v); ys.push(v);
+}
+
+// f(x, y) = sin(x) * cos(y) * e^(−(x²+y²)/10)
+const z = xs.map(x => ys.map(y => Math.sin(x) * Math.cos(y) * Math.exp(-(x * x + y * y) / 10)));
+
+const trace = {
+  type: 'surface',
+  x: xs,
+  y: ys,
+  z: z,
+  colorscale: 'Viridis',
+  colorbar: { title: { text: 'f(x, y)', side: 'right' }, thickness: 18 },
+  hovertemplate: 'x: %{x:.2f}<br>y: %{y:.2f}<br>f(x, y): %{z:.4f}<extra></extra>'
+};
+
+const layout = {
+  title: { text: 'f(x, y) = sin(x)·cos(y)·e^(−(x²+y²)/10)', font: { size: 20 } },
+  scene: {
+    xaxis: { title: 'x' },
+    yaxis: { title: 'y' },
+    zaxis: { title: 'f(x, y)' },
+    camera: { eye: { x: 1.6, y: 1.4, z: 0.9 } },
+    aspectmode: 'cube'
+  },
+  margin: { l: 0, r: 0, t: 50, b: 0 },
+  paper_bgcolor: '#ffffff'
+};
+
+Plotly.newPlot('chart', [trace], layout, { responsive: true });
+</script>
+</body>
+</html>
